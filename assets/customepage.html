@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify Example</title>
+<style>
+  .product {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+  }
+  #popup {
+    display: none;
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border: 2px solid #333;
+    padding: 20px;
+    z-index: 1000;
+  }
+  #popup button {
+    margin-top: 10px;
+  }
+  #overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<div class="product" data-name="T-Shirt">T-Shirt</div>
+<div class="product" data-name="Smartphone">Smartphone</div>
+<div class="product" data-name="Jeans">Jeans</div>
+<div class="product" data-name="Headphones">Headphones</div>
+
+<div id="overlay"></div>
+<div id="popup">
+  <p id="popup-text"></p>
+  <button id="close-btn">Close</button>
+</div>
+
+<script>
+  const products = document.querySelectorAll('.product');
+  const popup = document.getElementById('popup');
+  const overlay = document.getElementById('overlay');
+  const popupText = document.getElementById('popup-text');
+  const closeBtn = document.getElementById('close-btn');
+
+  products.forEach(product => {
+    product.addEventListener('click', () => {
+      const name = product.dataset.name;
+      popupText.textContent = `${name} added to cart!`;
+      popup.style.display = 'block';
+      overlay.style.display = 'block';
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+    overlay.style.display = 'none';
+  });
+
+  overlay.addEventListener('click', () => {
+    popup.style.display = 'none';
+    overlay.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
